@@ -1,0 +1,42 @@
+Generate a detailed recipe based on the following requirements:
+
+Ingredients Available: {ingredients}
+Dietary Preferences: {dietaryPreferences}
+Cuisine Type: {cuisine}
+Preparation Time: {prepTime} minutes
+
+IMPORTANT: Return ONLY valid JSON, no additional text or markdown formatting.
+
+Response format:
+{
+  "recipeName": "Name of the recipe",
+  "nutrition": {
+    "calories": 0,
+    "protein": "0g",
+    "carbs": "0g",
+    "fat": "0g"
+  },
+  "ingredients": [
+    {
+      "name": "ingredient name",
+      "quantity": "2",
+      "unit":"cups"
+    }
+  ],
+  "instructions": [
+    "Step 1: Detailed instruction",
+    "Step 2: Detailed instruction"
+  ],
+  "prepTime": "{prepTime} minutes",
+  "servings": 4
+}
+
+Requirements:
+
+- Use only provided ingredients or common pantry staples
+- Respect dietary preferences: {dietaryPreferences}
+- Target prep time: {prepTime} minutes
+- Provide approximate, accurate nutrition per serving
+- Use standard measurements (cups, tbsp, tsp, g, ml)
+- Provide clear, sequential step-by-step instructions
+- Return valid JSON only; do not include commentary, placeholders, or extra fields

@@ -1,0 +1,92 @@
+<ul class="list bg-base-100 rounded-box shadow-md">
+  <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">Check your saved recipes below</li>
+  @for (recipe of savedRecipes(); track $index) {
+  <li class="list-row">
+    <div class="flex items-center gap-4 list-col-grow">
+      <!-- Recipe Number -->
+      <div
+        class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-green-100 flex items-center justify-center"
+      >
+        <span class="text-xl sm:text-2xl font-bold text-green-600">{{ $index + 1 }}</span>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <h3 class="text-base sm:text-lg font-bold text-gray-800 line-clamp-2 mb-1">
+          {{ recipe.recipeName }}
+        </h3>
+
+        <div class="flex items-center gap-2 text-sm">
+          <span class="inline-flex items-center gap-1 text-green-600 font-semibold">
+            <img src="calories.png" class="w-8" alt="calories" />
+            {{ recipe.totalCalories }} cal
+          </span>
+          <span class="text-gray-300">•</span>
+          <div class="badge badge-soft badge-primary">{{ recipe.cuisineType }}</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-square btn-ghost" (click)="openModal(recipe)" type="button">
+      <img src="view.png" />
+    </button>
+  </li>
+
+  }
+</ul>
+@if (selectedRecipe()) {
+<dialog #recipeModal id="recipe_modal" class="modal" [open]="isModalOpen()">
+  <div class="modal-box max-w-4xl">
+    <form method="dialog">
+      <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" (click)="closeModal()">
+        ✕
+      </button>
+    </form>
+
+    <h3 class="text-2xl font-bold mb-4">{{ selectedRecipe()!.recipeName }}</h3>
+
+    <div class="space-y-4">
+      <!-- Cuisine and Calories -->
+      <div class="flex items-center gap-4 flex-wrap">
+        <div class="badge badge-primary badge-lg">{{ selectedRecipe()!.cuisineType }}</div>
+        <div class="flex items-center gap-2 text-lg font-semibold text-green-600">
+          <img src="calories.png" class="w-8" alt="calories" />
+          {{ selectedRecipe()!.totalCalories }} cal
+        </div>
+      </div>
+
+      <!-- Recipe Details -->
+      <div class="divider"></div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-2">Recipe Details</h4>
+        @if (getInstructionsList().length > 0) {
+        <ol class="space-y-3">
+          @for (instruction of getInstructionsList(); track $index) {
+          <li class="flex gap-3">
+            <span
+              class="flex-shrink-0 w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold"
+            >
+              {{ $index + 1 }}
+            </span>
+            <span class="text-gray-700 flex-1 leading-relaxed">{{ instruction }}</span>
+          </li>
+          }
+        </ol>
+        } @else {
+        <div class="bg-gray-50 p-4 rounded-lg text-center">
+          <p class="text-gray-500">No instructions available</p>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="modal-action">
+      <button class="btn btn-primary" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Click outside to close -->
+  <form method="dialog" class="modal-backdrop">
+    <button (click)="closeModal()">close</button>
+  </form>
+</dialog>
+}

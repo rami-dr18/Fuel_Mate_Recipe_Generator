@@ -1,0 +1,93 @@
+<div class="" data-theme="light">
+  <h1
+    class="flex pt-5 text-xl sm:text-2xl text-white font-bold justify-center font-serif bg-[#034e3c]"
+  >
+    Fuel Mate
+  </h1>
+  <nav
+    class="flex items-center justify-evenly px-3 sm:px-6 py-4 text-white bg-[#034e3c] shadow-md h-16"
+  >
+    <!-- Mobile hamburger menu - shown on mobile, hidden on desktop -->
+    <div class="dropdown md:hidden">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </div>
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content bg-base-100 text-gray-800 rounded-box mt-3 w-52 p-2 shadow"
+      >
+        <li><a href="/home">Home</a></li>
+        <li><a href="/contact">FAQs</a></li>
+        <li><a href="/help">About Us</a></li>
+        <li><a href="/recipe-generator">Recipe Generator</a></li>
+      </ul>
+    </div>
+
+    <!-- Desktop navigation links - hidden on mobile, shown on larger screens -->
+    <ul class="hidden md:flex gap-5 font-lato font-bold text-lg">
+      <li><a href="/home">Home</a></li>
+      <li><a href="/contact">FAQs</a></li>
+      <li><a href="/help">About Us</a></li>
+      <li><a href="/recipe-generator">Recipe Generator</a></li>
+    </ul>
+
+    <!-- Spacer for mobile to push buttons to right -->
+    <div class="flex-1 md:flex-initial"></div>
+
+    <div class="flex items-center gap-2 sm:gap-4">
+      <!-- Log In button - responsive sizing -->
+      <button
+        class="transition duration-300 ease-in-out px-3 py-2 sm:px-4 sm:py-2 rounded-lg font-semibold text-sm sm:text-base bg-green-500 text-white hover:bg-green-600"
+        (click)="login()"
+        [class.hidden]="authenticated"
+      >
+        Log In
+      </button>
+
+      <!-- Register / Sign Up button - responsive sizing -->
+      <button
+        class="bg-green-100 text-green-700 hover:bg-green-200 transition duration-300 ease-in-out px-3 py-2 sm:px-4 sm:py-2 rounded-lg font-semibold text-sm sm:text-base"
+        (click)="register()"
+        [class.hidden]="authenticated"
+      >
+        Sign Up
+      </button>
+
+      <!-- User dropdown -->
+      <div
+        class="dropdown dropdown-end bg-[#034e3c]"
+        data-theme="light"
+        [class.hidden]="!authenticated"
+      >
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+          <div class="w-12 sm:w-16 rounded-full">
+            <img alt="User Avatar" src="avatar.svg" class="rounded-full" />
+          </div>
+        </div>
+        <ul
+          tabindex="-1"
+          class="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow text-gray-800"
+        >
+          <li>
+            <a class="justify-between" [routerLink]="'/profile'"> Profile </a>
+          </li>
+          <li><a>Settings</a></li>
+          <li><a (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>

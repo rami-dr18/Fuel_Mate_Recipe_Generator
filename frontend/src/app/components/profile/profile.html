@@ -1,0 +1,110 @@
+<div class="min-h-screen drawer bg-[#F7F9FC] lg:drawer-open" data-theme="light">
+  <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
+  <div class="drawer-content flex flex-col mt-6">
+    <div class="flex justify-center mb-6">
+      <label for="my-drawer-3" class="btn drawer-button w-fit lg:hidden bg-blue-500"> Menu </label>
+    </div>
+    @if (activeSection() === 'personal') { @if (userProfile().name=='') {
+
+    <div class="p-6">
+      <h2 class="text-2xl font-bold">Continue Setting Profile</h2>
+      <p class="mt-4 text-gray-600">Please complete your profile information to get started.</p>
+      <div class="mt-6">
+        <a routerLink="/profile-setup" class="btn bg-blue-500 text-white hover:bg-blue-600">
+          Complete Profile Setup
+        </a>
+      </div>
+    </div>
+
+    }@else{
+    <app-profile-infos [userProfile]="userProfile()"></app-profile-infos>
+    } } @if (activeSection() === 'settings') {
+    <div class="p-6">
+      <app-user-settings [userProfile]="userProfile()"></app-user-settings>
+    </div>
+    } @if (activeSection() === 'recipes') {
+    <div class="p-6">
+      <app-saved-recipe [keycloakId]="userProfile().keycloakId"></app-saved-recipe>
+    </div>
+    }
+  </div>
+  <div class="drawer-side">
+    <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
+    <ul class="menu bg-[#F7F9FC] min-h-full w-80">
+      <div class="flex flex-col items-center bg-[#2b58a1] gap-4 p-4 rounded-r-box">
+        <div class="avatar">
+          <div class="w-16 rounded-full ring-offset-base-100 ring-offset-2">
+            <img
+              src="{{ userProfile().gender === 'MALE' ? './boy.png' : './woman.png' }}"
+              alt="User Avatar"
+              class="bg-white"
+            />
+          </div>
+        </div>
+        <!-- <div class="flex flex-col gap-1 flex-1"> -->
+        <span class="font-bold font-sansita text-2xl text-white">{{ userProfile().name }}</span>
+        <span class="text-sm text-white">{{ userProfile().email }}</span>
+        <!-- <span class="text-xs text-gray-500">@{{ userProfile().username }}</span> -->
+        <!-- </div> -->
+      </div>
+      <!-- Sidebar content here -->
+      <span
+        class="text-xl font-lato font-bold underline underline-offset-8 mt-5 mb-2 p-2 flex justify-center items-center"
+      >
+        Navigation</span
+      >
+      <div class="grid grid-cols-2 gap-4 p-2">
+        <button
+          (click)="setActiveSection('personal')"
+          [class]="
+            'flex flex-col items-center justify-center p-6 rounded-lg transition-all duration-200 ' +
+            (activeSection() === 'personal'
+              ? 'bg-[#2b58a1] text-white shadow-lg/80 shadow-blue-500/50'
+              : 'bg-white text-gray-700 hover:bg-gray-100 shadow-lg/20 shadow-gray-500/20')
+          "
+        >
+          <img
+            src="./user.svg"
+            class="w-8 {{ activeSection() === 'personal' ? 'filter invert brightness-200' : '' }}"
+            alt=""
+          />
+          <span class="text-sm font-semibold text-center">Dashboard</span>
+        </button>
+
+        <button
+          (click)="setActiveSection('settings')"
+          [class]="
+            'flex flex-col items-center justify-center p-6 rounded-lg transition-all duration-200 ' +
+            (activeSection() === 'settings'
+              ? 'bg-[#2b58a1] text-white shadow-lg/80 shadow-blue-500/50'
+              : 'bg-white text-gray-700 hover:bg-gray-100 shadow-lg/20 shadow-gray-500/20')
+          "
+        >
+          <img
+            src="./setting.svg"
+            class="w-8 {{ activeSection() === 'settings' ? 'filter invert brightness-200' : '' }}"
+            alt=""
+          />
+          <span class="text-sm font-semibold text-center">Personal Information</span>
+        </button>
+      </div>
+      <button
+        (click)="setActiveSection('recipes')"
+        [class]="
+          'flex flex-col items-center justify-center p-6 mt-2 rounded-lg transition-all duration-200 ' +
+          (activeSection() === 'recipes'
+            ? 'bg-[#2b58a1] text-white shadow-lg/80 shadow-blue-500/50'
+            : 'bg-white text-gray-700 hover:bg-gray-100 shadow-lg/20 shadow-gray-500/20')
+        "
+      >
+        @if (activeSection()==='recipes') {
+        <img src="./bookmark.png" class="w-8" alt="" />
+        }@else {
+        <img src="./saved.png" class="w-8" alt="" />
+        }
+
+        <span class="text-sm font-semibold text-center">Saved Recipes</span>
+      </button>
+    </ul>
+  </div>
+</div>

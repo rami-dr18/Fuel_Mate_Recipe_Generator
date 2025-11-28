@@ -1,0 +1,104 @@
+### Get Demo
+GET http://localhost:8081/api/demo
+
+### Generate Recipe
+POST http://localhost:8081/api/fuelmate/recipe/generate
+Content-Type: application/json
+
+{
+  "ingredients": ["tomato", "basil", "mozzarella"],
+  "dietaryPreferences": "vegetarian",
+  "cuisine": "Italian",
+  "prepTime": "30 minutes"
+}
+
+### Save Recipe
+POST http://localhost:8081/api/fuelmate/recipe/save?cuisine=Italian&keycloakId=b11f0ae6-7156-4f0b-b910-22272196c91a
+Content-Type: application/json
+
+{
+  "recipeName": "Quick Italian Chicken with Peppers and Tomatoes",
+  "nutrition": {
+    "calories": 650,
+    "protein": "58g",
+    "carbs": "67g",
+    "fat": "15g"
+  },
+  "ingredients": [
+    {
+      "name": "Boneless, skinless chicken breasts",
+      "quantity": "600",
+      "unit": "g"
+    },
+    {
+      "name": "Olive oil",
+      "quantity": "2",
+      "unit": "tbsp"
+    },
+    {
+      "name": "Medium onion",
+      "quantity": "1",
+      "unit": "medium"
+    },
+    {
+      "name": "Bell peppers (red, yellow, or green)",
+      "quantity": "2",
+      "unit": "large"
+    },
+    {
+      "name": "Garlic",
+      "quantity": "3",
+      "unit": "cloves"
+    },
+    {
+      "name": "Canned diced tomatoes (undrained)",
+      "quantity": "400",
+      "unit": "g"
+    },
+    {
+      "name": "Chicken broth",
+      "quantity": "120",
+      "unit": "ml"
+    },
+    {
+      "name": "Dried Italian seasoning",
+      "quantity": "1",
+      "unit": "tsp"
+    },
+    {
+      "name": "Salt",
+      "quantity": "0.5",
+      "unit": "tsp"
+    },
+    {
+      "name": "Black pepper",
+      "quantity": "0.25",
+      "unit": "tsp"
+    },
+    {
+      "name": "Pasta (e.g., penne, spaghetti)",
+      "quantity": "300",
+      "unit": "g"
+    },
+    {
+      "name": "Fresh basil (optional, for garnish)",
+      "quantity": "2",
+      "unit": "tbsp"
+    }
+  ],
+  "instructions": [
+    "Bring a large pot of salted water to a boil for the pasta. Cook pasta according to package directions until al dente. Drain and set aside.",
+    "While pasta water is heating, cut chicken breasts into 1-inch (2.5 cm) cubes. Season chicken with half of the salt and pepper.",
+    "Heat olive oil in a large skillet or pot over medium-high heat. Add chicken and cook for 3-5 minutes, browning on all sides. Remove chicken from the skillet and set aside.",
+    "Reduce heat to medium. Add chopped onion and bell peppers to the skillet. Sauté for 5-7 minutes until vegetables begin to soften.",
+    "Add minced garlic to the skillet and cook for another 1 minute until fragrant.",
+    "Stir in the canned diced tomatoes (undrained), chicken broth, Italian seasoning, and remaining salt and pepper. Bring the mixture to a simmer.",
+    "Return the cooked chicken to the skillet with the sauce. Cover and simmer for 5-7 minutes, or until the chicken is cooked through and the sauce has slightly thickened.",
+    "Stir in the cooked pasta. Toss gently to combine and heat through for 1-2 minutes.",
+    "Serve immediately, garnished with fresh basil if desired."
+  ],
+  "prepTime": "30 mins minutes",
+  "servings": 4
+}
+### Get Saved Recipes
+GET http://localhost:8081/api/fuelmate/recipe/saved-recipes?keycloakId=9d269d93-55ce-48e9-b734-7d7e3a22cc2c
